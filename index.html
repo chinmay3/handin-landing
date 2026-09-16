@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handin — notes that live on your machine</title>
+<meta name="description" content="Handin is a local-first macOS workspace for notes, tasks, and calendar — backed up to your own private GitHub repo, plus a Telegram-powered inbox for everything you almost forgot.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk__backdrop" data-cmdk-close></div>
+  <div class="cmdk__panel" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmdk__input-row">
+      <span class="cmdk__prompt">⌘</span>
+      <input class="cmdk__input" id="cmdkInput" type="text" placeholder="Type a command…" autocomplete="off" spellcheck="false">
+      <span class="cmdk__esc">esc</span>
+    </div>
+    <div class="cmdk__list" id="cmdkList"></div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="wordmark">HANDIN</a>
+    <nav class="nav__links">
+      <a href="#features">Features</a>
+      <a href="#local-first">Local‑first</a>
+      <a href="#dumps">Dumps</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="kbd-hint" id="openCmdk" type="button"><span>⌘</span><span>K</span></button>
+      <a href="#download" class="btn btn--sm btn--primary">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy reveal">
+        <p class="eyebrow">macOS · Apple Silicon · v0.1.0</p>
+        <h1>Your notes live on your machine.<br>Not someone else's server.</h1>
+        <p class="hero__sub">Handin is a desktop workspace for notes, task lists, and a calendar — stored as plain files under <code>~/handin</code> and backed up to a private repo on <em>your</em> GitHub account. No account with us. No cloud database holding your writing hostage.</p>
+        <div class="hero__actions">
+          <a href="#download" class="btn btn--primary btn--lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v13m0 0l-5-5m5 5l5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download for Mac
+          </a>
+          <a href="#local-first" class="link-more">See how it works<span aria-hidden="true"> ↓</span></a>
+        </div>
+        <p class="hero__meta">Free · Apple Silicon (M1 and later) · 106&nbsp;MB</p>
+      </div>
+
+      <div class="hero__visual reveal reveal--delay">
+        <div class="window-frame window-frame--float">
+          <div class="window-frame__bar">
+            <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+          </div>
+          <video class="window-frame__media" autoplay muted loop playsinline poster="assets/img/zen-mode-poster.webp">
+            <source src="assets/video/zen-mode.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="floaty floaty--quote reveal reveal--delay2">
+          <p>“One day I will find the right words, and they will be simple.”</p>
+          <span>— Jack Kerouac</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE STRIP -->
+  <section class="strip" aria-label="Feature overview">
+    <div class="wrap strip__row">
+      <span class="chip">Notes &amp; sub‑notes</span>
+      <span class="chip">Task lists</span>
+      <span class="chip">Calendar</span>
+      <span class="chip">GitHub sync</span>
+      <span class="chip">Telegram dumps</span>
+      <span class="chip">Command palette</span>
+    </div>
+  </section>
+
+  <!-- LOCAL FIRST -->
+  <section class="section" id="local-first">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Local‑first</p>
+        <h2>Everything lives in one plain folder.</h2>
+        <p class="section__sub">Handin isn't a client for a server you don't control. Open <code>~/handin</code> in Finder and it's all there — readable, greppable, yours.</p>
+      </div>
+
+      <div class="tree-grid">
+        <div class="tree-card reveal">
+          <div class="tree-card__bar"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span><span class="tree-card__title">~/handin</span></div>
+          <pre class="tree"><code><span class="tree__branch">├──</span> notes/<span class="tree__file">*.md</span>
+<span class="tree__branch">├──</span> scratch/<span class="tree__file">*.md</span>
+<span class="tree__branch">├──</span> <span class="tree__file">workspace.json</span>
+<span class="tree__branch">└──</span> .git/<span class="tree__arrow"> → </span><span class="tree__pill">private GitHub repo</span></code></pre>
+        </div>
+
+        <ul class="fact-list reveal reveal--delay">
+          <li><strong>Atomic writes.</strong> Handin writes to a temp file and renames it into place — a crash mid‑save never leaves a half‑written note.</li>
+          <li><strong>Plain Markdown, plus a hidden header.</strong> Every note is a real <code>.md</code> file with a small metadata block up top and a normal <code># Title</code> below it.</li>
+          <li><strong>Legacy files just work.</strong> Drop an existing Markdown file into the folder and Handin migrates it into its format automatically.</li>
+          <li><strong>Change detection via SHA‑1.</strong> Edit a note in another editor, and Handin notices the file changed underneath it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section section--alt" id="features">
+
+    <div class="wrap feature">
+      <div class="feature__copy reveal">
+        <p class="eyebrow">Notes</p>
+        <h3>Sub‑notes, chips, and one autosave that just works.</h3>
+        <p>Every project is a note. Every note can hold nested sub‑notes, shown inline as clickable chips — delete one and its whole subtree goes with it. Type <code>-&gt;</code> and it becomes <code>→</code>. Two seconds after you stop typing, it's already on disk.</p>
+      </div>
+      <div class="feature__media reveal reveal--delay">
+        <div class="window-frame">
+          <div class="window-frame__bar"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></div>
+          <img class="window-frame__media" src="assets/img/article-demo.webp" alt="A Handin note with a nested task list, headings sidebar, and calendar panel" loading="lazy" width="1680" height="1052">
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap feature feature--reverse">
+      <div class="feature__copy reveal">
+        <p class="eyebrow">Command palette</p>
+        <h3>Never lose a thread while you're mid‑sentence.</h3>
+        <p>You're writing, and a new to‑do surfaces — something to research later, not now. Press <kbd>⌘K</kbd> or just <kbd>/</kbd>, run <code>up</code>, and Handin jumps to the top of the page and remembers exactly where you were. Drop the task on the list. Run <code>down</code> to go right back to writing.</p>
+      </div>
+      <div class="feature__media reveal reveal--delay">
+        <div class="window-frame">
+          <div class="window-frame__bar"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></div>
+          <video class="window-frame__media" autoplay muted loop playsinline poster="assets/img/up-down-poster.webp">
+            <source src="assets/video/up-down.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="window-frame window-frame--small">
+          <div class="window-frame__bar"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></div>
+          <img class="window-frame__media" src="assets/img/command-palette.webp" alt="Handin's command palette open, listing up, down, new-sub-note, add-task, dumps, home, settings, toggle-sidebar" loading="lazy" width="1680" height="1052">
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap feature">
+      <div class="feature__copy reveal">
+        <p class="eyebrow">Task lists</p>
+        <h3>Drag a list onto a note. It's attached from then on.</h3>
+        <p>Task lists are their own objects — <code>todo</code>, <code>doing</code>, <code>done</code>, subtasks, due dates, links back to the line of the note that spawned them. Work them as a compact checklist, or switch to execution mode: three columns, drag‑and‑drop between states.</p>
+      </div>
+      <div class="feature__media reveal reveal--delay">
+        <div class="window-frame">
+          <div class="window-frame__bar"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></div>
+          <video class="window-frame__media" autoplay muted loop playsinline poster="assets/img/drop-tasklist-poster.webp">
+            <source src="assets/video/drop-tasklist.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap feature feature--reverse">
+      <div class="feature__copy reveal">
+        <p class="eyebrow">Focus</p>
+        <h3>Or fold it all away and just write.</h3>
+        <p>Sidebar, task panel, calendar — every rail collapses on command. What's left is a page, a title, and a cursor. The heaviness of a workspace app, entirely optional.</p>
+      </div>
+      <div class="feature__media reveal reveal--delay">
+        <div class="window-frame">
+          <div class="window-frame__bar"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></div>
+          <video class="window-frame__media" autoplay muted loop playsinline poster="assets/img/zen-mode-poster.webp">
+            <source src="assets/video/zen-mode.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DUMPS -->
+  <section class="section" id="dumps">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Dumps</p>
+        <h2>You screenshot it. You never look at it again. Until now.</h2>
+        <p class="section__sub">A conference worth applying to, a journal worth reading, a job post worth a shot — caught mid‑scroll, screenshotted, and buried in Camera Roll forever. Send it to your Handin Telegram bot instead, and it's waiting for you as a real inbox item.</p>
+      </div>
+
+      <div class="dumps-grid">
+        <div class="window-frame window-frame--phone reveal">
+          <div class="window-frame__notch"></div>
+          <video class="window-frame__media" autoplay muted loop playsinline poster="assets/img/phone-telegram-poster.webp">
+            <source src="assets/video/phone-telegram.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="dumps-copy reveal reveal--delay">
+          <ol class="step-list">
+            <li><span class="step-num">1</span><span class="step-text">See something worth coming back to. Screenshot it, or forward the link.</span></li>
+            <li><span class="step-num">2</span><span class="step-text">Send it to your Handin bot on Telegram — photos, links, voice notes, documents, video, all supported.</span></li>
+            <li><span class="step-num">3</span><span class="step-text">It lands in your Dumps inbox in real time, ready to triage: <strong>later</strong>, or <strong>done</strong>.</span></li>
+          </ol>
+          <div class="window-frame window-frame--small">
+            <div class="window-frame__bar"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></div>
+            <video class="window-frame__media" autoplay muted loop playsinline poster="assets/img/dump-feature-poster.webp">
+              <source src="assets/video/dump-feature.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+      <p class="fine-print">Dumps runs on a private Supabase project scoped to one Telegram user ID — it's a personal inbox, not a shared one. Media is stored in a private bucket and served through one‑hour signed URLs.</p>
+    </div>
+  </section>
+
+  <!-- GITHUB SYNC -->
+  <section class="section section--alt">
+    <div class="wrap feature">
+      <div class="feature__copy reveal">
+        <p class="eyebrow">GitHub sync</p>
+        <h3>Your GitHub account is the backup. Not ours.</h3>
+        <p>Sign in with GitHub's device flow — no browser callback, no password field inside the app. Handin creates a private <code>handin-notes</code> repository on your account, then keeps it in sync: it pushes when you're ahead, pulls when another machine is ahead, and if the two genuinely diverge, it saves your local copy under <code>~/handin/conflicts/</code> before adopting remote — nothing is silently overwritten.</p>
+        <p class="feature__note">It ships with <a href="https://github.com/isomorphic-git/isomorphic-git" target="_blank" rel="noopener">isomorphic‑git</a> built in, so there's no dependency on a system Git install, and tokens are encrypted at rest with Electron's <code>safeStorage</code>.</p>
+      </div>
+      <div class="feature__media reveal reveal--delay">
+        <div class="window-frame">
+          <div class="window-frame__bar"><span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span></div>
+          <img class="window-frame__media" src="assets/img/github-login.webp" alt="Handin sign-in screen: Connect your private workspace via GitHub" loading="lazy" width="1200" height="753">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONEST GAPS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Where it stands</p>
+        <h2>Built for one person's workspace. Said plainly.</h2>
+        <p class="section__sub">Handin is early — v0.1.0, built by one person for their own daily use. It's honest about what it isn't yet:</p>
+      </div>
+      <ul class="honest-grid reveal reveal--delay">
+        <li>Sync runs at startup and 2.5s after a local save — not a five‑minute background timer.</li>
+        <li>No OS‑level reminder notifications yet; a reminder is a label, not an alarm.</li>
+        <li>The editor is deliberately plain text — no full Markdown rendering, no tags or backlinks.</li>
+        <li>Search covers notes and tasks, not yet Dumps or calendar events.</li>
+        <li>Dumps is single‑user by design — one Telegram ID, no multi‑account linking.</li>
+        <li>The DMG below is unsigned and not notarized — macOS will ask you to confirm before opening it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section section--download" id="download">
+    <div class="wrap">
+      <div class="download-card reveal">
+        <div class="download-card__text">
+          <p class="eyebrow">Get Handin</p>
+          <h2>Download for macOS</h2>
+          <p>Apple Silicon only (M1 and later). The installer is unsigned, so on first launch macOS Gatekeeper will need a nudge — see below.</p>
+          <div class="hero__actions">
+            <a href="https://github.com/chinmay3/handin-landing/releases/download/v0.1.0/Handin-0.1.0-arm64.dmg" class="btn btn--primary btn--lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v13m0 0l-5-5m5 5l5-5M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Handin‑0.1.0‑arm64.dmg
+            </a>
+            <span class="hero__meta">v0.1.0 · Apple Silicon · 106&nbsp;MB</span>
+          </div>
+        </div>
+        <div class="download-card__steps">
+          <p class="eyebrow">First time opening it</p>
+          <ol class="step-list step-list--compact">
+            <li><span class="step-num">1</span><span class="step-text">Open the <code>.dmg</code> and drag Handin into Applications.</span></li>
+            <li><span class="step-num">2</span><span class="step-text">Right‑click Handin in Applications and choose <strong>Open</strong>.</span></li>
+            <li><span class="step-num">3</span><span class="step-text">Click <strong>Open</strong> again on the Gatekeeper prompt. You only do this once.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <span class="wordmark wordmark--sm">HANDIN</span>
+    <p>A local‑first workspace for notes, tasks, and the things you almost forgot.</p>
+    <button class="kbd-hint" id="openCmdkFooter" type="button"><span>⌘</span><span>K</span></button>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
